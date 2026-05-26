@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Picado Distribuidores - Control de rutas, ventas e inventario" />
+  <meta name="theme-color" content="#059669" />
+  <title>Picado Distribuidores | Login</title>
+
+  <link rel="manifest" href="../pwa/manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="../assets/css/tailwind.css" />
+
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#059669',
+              dark: '#10b981'
+            }
+          },
+          boxShadow: {
+            soft: '0 20px 45px -20px rgba(2, 6, 23, 0.28)'
+          }
+        }
+      }
+    };
+  </script>
+  <script>
+    (() => {
+      const savedTheme = localStorage.getItem('picado_theme_mode');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if ((savedTheme && savedTheme === 'dark') || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@8.0.5/dist/turbo.es2017-umd.js" defer></script>
+  <script type="module" src="../assets/js/app.js" defer></script>
+</head>
+<body class="h-full antialiased text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-950">
+  <main class="min-h-screen px-4 pb-6 pt-6 sm:px-6 flex flex-col">
+    <div class="w-full max-w-sm mx-auto flex-1 flex flex-col justify-center">
+      <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-soft">
+        <div class="mb-6 flex items-center justify-between">
+          <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-600 text-white text-lg font-bold tracking-wide">
+            CD
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="connectionBadge" class="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 dark:border-emerald-600/30 dark:bg-emerald-500/10 dark:text-emerald-300">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+              Online
+            </span>
+            <button
+              id="themeToggle"
+              type="button"
+              aria-label="Cambiar modo claro u oscuro"
+              class="h-9 w-9 rounded-lg text-slate-600 hover:bg-slate-100 active:scale-95 dark:text-slate-300 dark:hover:bg-slate-800"
+            >
+              <span aria-hidden="true">◐</span>
+            </button>
+          </div>
+        </div>
+
+        <header class="mb-6">
+          <h1 class="text-2xl font-bold tracking-tight">Picado Distribuidores</h1>
+          <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Control de rutas, ventas e inventario</p>
+        </header>
+
+        <form id="loginForm" class="space-y-4" novalidate>
+          <div>
+            <label for="usuario" class="mb-1 block text-sm font-medium">Usuario</label>
+            <input
+              id="usuario"
+              name="usuario"
+              type="text"
+              autocomplete="username"
+              required
+              class="input-field"
+              placeholder="Ingresa tu usuario"
+            />
+          </div>
+
+          <div>
+            <label for="password" class="mb-1 block text-sm font-medium">Contraseña</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+              class="input-field"
+              placeholder="Ingresa tu contraseña"
+            />
+          </div>
+
+          <p id="loginError" class="hidden rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300"></p>
+
+          <button
+            type="submit"
+            class="h-12 w-full rounded-xl bg-emerald-600 px-4 text-base font-semibold text-white transition hover:bg-emerald-700 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:bg-emerald-500 dark:hover:bg-emerald-400"
+          >
+            Iniciar sesión
+          </button>
+        </form>
+      </section>
+    </div>
+
+    <p class="pt-4 text-center text-xs text-slate-400 dark:text-slate-500">Desarrollado por MargelCastro</p>
+  </main>
+</body>
+</html>

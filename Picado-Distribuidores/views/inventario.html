@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Picado Distribuidores - Inventario" />
+  <meta name="theme-color" content="#059669" />
+  <title>Picado Distribuidores | Inventario</title>
+
+  <link rel="manifest" href="../pwa/manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="../assets/css/tailwind.css" />
+
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          boxShadow: {
+            soft: '0 20px 45px -20px rgba(2, 6, 23, 0.28)'
+          }
+        }
+      }
+    };
+  </script>
+  <script>
+    (() => {
+      const savedTheme = localStorage.getItem('picado_theme_mode');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if ((savedTheme && savedTheme === 'dark') || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@8.0.5/dist/turbo.es2017-umd.js" defer></script>
+  <script type="module" src="../assets/js/app.js" defer></script>
+</head>
+<body data-view="inventario" class="min-h-screen bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+  <div id="menuMount"></div>
+  <div id="headerMount"></div>
+
+  <main class="mx-auto w-full max-w-5xl px-4 pb-8 pt-4 sm:px-6">
+    <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <div class="mb-4">
+        <h2 class="text-lg font-semibold">Registro de inventario</h2>
+        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Registra compras de productos y envia la informacion a Google Sheets.</p>
+      </div>
+
+      <form id="inventoryForm" class="space-y-4" novalidate>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="categoriaProducto" class="mb-1 block text-sm font-medium">Categoria de producto</label>
+            <input id="categoriaProducto" name="categoriaProducto" type="text" class="input-field" placeholder="Ej: Lacteos" required />
+          </div>
+
+          <div>
+            <label for="marcaProducto" class="mb-1 block text-sm font-medium">Marca</label>
+            <input id="marcaProducto" name="marcaProducto" type="text" class="input-field" placeholder="Ej: La Finca" required />
+          </div>
+
+          <div>
+            <label for="cantidadComprada" class="mb-1 block text-sm font-medium">Cantidad comprada</label>
+            <input id="cantidadComprada" name="cantidadComprada" type="number" min="1" step="1" class="input-field" placeholder="0" required />
+          </div>
+
+          <div>
+            <label for="precioCompra" class="mb-1 block text-sm font-medium">Precio de compra por unidad (C$)</label>
+            <input id="precioCompra" name="precioCompra" type="number" min="0" step="0.01" class="input-field" placeholder="0.00" required />
+          </div>
+
+          <div>
+            <label for="porcentajeGanancia" class="mb-1 block text-sm font-medium">Porcentaje de ganancia (%)</label>
+            <input id="porcentajeGanancia" name="porcentajeGanancia" type="number" min="0" step="0.01" class="input-field" placeholder="0" required />
+          </div>
+
+          <div>
+            <label for="fechaCompra" class="mb-1 block text-sm font-medium">Fecha de compra</label>
+            <input id="fechaCompra" name="fechaCompra" type="date" class="input-field" required />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="fechaVencimiento" class="mb-1 block text-sm font-medium">Fecha de vencimiento</label>
+            <input id="fechaVencimiento" name="fechaVencimiento" type="date" class="input-field" required />
+          </div>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-3">
+          <article class="rounded-xl border border-emerald-200 bg-emerald-50 p-3 dark:border-emerald-500/30 dark:bg-emerald-500/10">
+            <p class="text-xs text-emerald-700 dark:text-emerald-300">Ganancia unitaria (C$)</p>
+            <p id="gananciaUnitariaCordobas" class="mt-1 text-lg font-semibold text-emerald-800 dark:text-emerald-200">C$ 0.00</p>
+          </article>
+
+          <article class="rounded-xl border border-emerald-200 bg-emerald-50 p-3 dark:border-emerald-500/30 dark:bg-emerald-500/10">
+            <p class="text-xs text-emerald-700 dark:text-emerald-300">Ganancia total (C$)</p>
+            <p id="gananciaTotalCordobas" class="mt-1 text-lg font-semibold text-emerald-800 dark:text-emerald-200">C$ 0.00</p>
+          </article>
+
+          <article class="rounded-xl border border-emerald-200 bg-emerald-50 p-3 dark:border-emerald-500/30 dark:bg-emerald-500/10">
+            <p class="text-xs text-emerald-700 dark:text-emerald-300">Precio sugerido unitario (C$)</p>
+            <p id="precioVentaSugeridoCordobas" class="mt-1 text-lg font-semibold text-emerald-800 dark:text-emerald-200">C$ 0.00</p>
+          </article>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800/60">
+          <label for="appsScriptUrl" class="mb-1 block text-sm font-medium">URL de Google Apps Script</label>
+          <input id="appsScriptUrl" name="appsScriptUrl" type="url" class="input-field" placeholder="https://script.google.com/macros/s/.../exec" />
+          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Guarda esta URL una sola vez para enviar inventario a Google Sheets.</p>
+          <button id="saveScriptUrl" type="button" class="mt-2 inline-flex h-10 items-center rounded-lg border border-slate-300 px-3 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700">Guardar URL</button>
+        </div>
+
+        <p id="inventoryFeedback" class="hidden rounded-lg border px-3 py-2 text-sm"></p>
+
+        <div class="flex flex-col gap-2 sm:flex-row sm:justify-end">
+          <button type="reset" class="h-12 rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">Limpiar</button>
+          <button id="submitInventory" type="submit" class="h-12 rounded-xl bg-emerald-600 px-5 text-sm font-semibold text-white hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400">Guardar en inventario</button>
+        </div>
+      </form>
+    </section>
+
+    <p class="mt-8 text-center text-xs text-slate-400 dark:text-slate-500">Desarrollado por MargelCastro</p>
+  </main>
+
+  <div id="toastMount"></div>
+</body>
+</html>

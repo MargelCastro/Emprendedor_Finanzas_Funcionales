@@ -1,0 +1,37 @@
+<header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
+  <div class="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
+    <div class="flex items-center gap-2">
+      <button
+        id="menuToggle"
+        type="button"
+        aria-label="Abrir menu principal"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100 active:scale-95 dark:text-slate-200 dark:hover:bg-slate-800"
+      >
+        <span aria-hidden="true">☰</span>
+      </button>
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-600 dark:text-emerald-400">Picado Distribuidores</p>
+        <h1 id="headerTitle" class="text-base font-semibold text-slate-900 dark:text-slate-100">Dashboard</h1>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <span
+        data-connection-indicator
+        class="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-1 text-[11px] font-medium text-emerald-700 dark:border-emerald-600/40 dark:bg-emerald-500/10 dark:text-emerald-300"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+        Online
+      </span>
+      <button
+        id="themeToggle"
+        type="button"
+        aria-label="Cambiar modo claro u oscuro"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100 active:scale-95 dark:text-slate-300 dark:hover:bg-slate-800"
+      >
+        <span aria-hidden="true">◐</span>
+      </button>
+      <span id="activeUserName" class="max-w-24 truncate text-xs font-medium text-slate-600 dark:text-slate-300">Usuario</span>
+    </div>
+  </div>
+</header>

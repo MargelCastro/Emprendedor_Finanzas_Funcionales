@@ -1,0 +1,13 @@
+{
+  "name": "picado-distribuidores",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PWA móvil-first para gestión de ventas, inventario y fiados de Picado Distribuidores sincronizada con Google Sheets.",
+  "scripts": {
+    "dev": "echo \"Usa Live Server o GAS Web App para desarrollo\"",
+    "lint": "echo \"Configurar linters en siguientes etapas\""
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
